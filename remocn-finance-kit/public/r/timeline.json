@@ -1,1 +1,16 @@
-PLACEHOLDER
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timeline",
+  "title": "Timeline",
+  "description": "Typed timeline helpers for Remocn components.",
+  "type": "registry:lib",
+  "dependencies": ["remotion"],
+  "files": [
+    {
+      "path": "registry/remocn/timeline/index.ts",
+      "type": "registry:lib",
+      "target": "lib/remocn/timeline.ts",
+      "content": "export type TimelineElement<Id extends string = string> = {\n  id: Id;\n  lane?: string;\n  label?: string;\n  start: number;\n  length: number;\n  follows?: Id;\n  beats?: Record<string, number>;\n};\n\nexport type Timing<Id extends string> = Partial<Record<Id, { start?: number; length?: number }>>;\n\nexport type TimelineDefinition<Id extends string, Props> = (props: Props) => readonly TimelineElement<Id>[];\n\nexport function defineTimeline<Id extends string, Props>(definition: TimelineDefinition<Id, Props>) {\n  return definition;\n}\n\nexport class Timeline<Id extends string> {\n  private readonly items = new Map<Id, TimelineElement<Id>>();\n  constructor(elements: readonly TimelineElement<Id>[]) {\n    for (const element of elements) this.items.set(element.id, element);\n  }\n  get(id: Id): TimelineElement<Id> {\n    const item = this.items.get(id);\n    if (!item) throw new Error(`Unknown timeline element: ${id}`);\n    return item;\n  }\n  beat(id: Id, name: string): number {\n    const value = this.get(id).beats?.[name];\n    if (value === undefined) throw new Error(`Unknown beat ${name} for ${id}`);\n    return value;\n  }\n  list(): readonly TimelineElement<Id>[] {\n    return [...this.items.values()];\n  }\n}\n\nexport function useTimeline<Id extends string, Props>(\n  definition: TimelineDefinition<Id, Props>,\n  props: Props,\n  durationInFrames: number,\n  timing?: Timing<Id>,\n): Timeline<Id> {\n  const elements = definition(props).map((element) => {\n    const override = timing?.[element.id];\n    const start = override?.start ?? element.start;\n    const length = Math.min(override?.length ?? element.length, durationInFrames - start);\n    return { ...element, start, length };\n  });\n  return new Timeline(elements);\n}\n"
+    }
+  ]
+}
