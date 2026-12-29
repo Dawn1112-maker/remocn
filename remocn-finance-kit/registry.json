@@ -1,1 +1,24 @@
-PLACEHOLDER
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "remocn-finance-kit",
+  "homepage": "https://github.com/Dawn1112-maker/remocn/tree/main/remocn-finance-kit",
+  "items": [
+    { "name": "soft-blur-in", "type": "registry:component", "title": "Soft Blur In", "description": "Per-character fade-in with blur and upward motion.", "registryDependencies": ["@remocn/glide", "@remocn/frame-rate", "@remocn/timeline"] },
+    { "name": "staggered-fade-up", "type": "registry:component", "title": "Staggered Fade Up", "description": "Words fade in and slide up with a configurable stagger.", "registryDependencies": ["@remocn/glide", "@remocn/frame-rate", "@remocn/timeline"] },
+    { "name": "line-by-line-slide", "type": "registry:component", "title": "Line By Line Slide", "description": "Reveal multiple lines with staggered upward motion.", "registryDependencies": ["@remocn/glide", "@remocn/frame-rate", "@remocn/timeline"] },
+    { "name": "per-word-crossfade", "type": "registry:component", "title": "Per Word Crossfade", "description": "Words fade and rise independently.", "registryDependencies": ["@remocn/glide", "@remocn/frame-rate", "@remocn/timeline"] },
+    { "name": "spring-scale-in", "type": "registry:component", "title": "Spring Scale In", "description": "Words pop in with a soft overshoot scale.", "registryDependencies": ["@remocn/glide", "@remocn/frame-rate", "@remocn/timeline"] },
+    { "name": "marker-highlight", "type": "registry:component", "title": "Marker Highlight", "description": "Draw a highlighter stroke behind selected words.", "registryDependencies": ["@remocn/frame-rate", "@remocn/timeline"] },
+    { "name": "rolling-number", "type": "registry:component", "title": "Rolling Number", "description": "Vertical digit roll for financial metrics.", "registryDependencies": ["@remocn/frame-rate", "@remocn/timeline"] },
+    { "name": "counter-reveal", "type": "registry:component", "title": "Counter Reveal", "description": "Count from zero to a target number.", "registryDependencies": ["@remocn/frame-rate", "@remocn/timeline"] },
+    { "name": "animated-bar-chart", "type": "registry:component", "title": "Animated Bar Chart", "description": "Bars grow with staggered timing.", "registryDependencies": ["@remocn/frame-rate", "@remocn/timeline"] },
+    { "name": "animated-line-chart", "type": "registry:component", "title": "Animated Line Chart", "description": "Draw a line chart progressively.", "registryDependencies": ["@remocn/frame-rate", "@remocn/timeline"] },
+    { "name": "share-donut", "type": "registry:component", "title": "Share Donut", "description": "Animated donut chart for composition.", "registryDependencies": ["@remocn/frame-rate", "@remocn/timeline"] },
+    { "name": "live-ticker", "type": "registry:component", "title": "Live Ticker", "description": "Horizontal scrolling market ticker.", "registryDependencies": ["@remocn/frame-rate"] },
+    { "name": "fade-through", "type": "registry:component", "title": "Fade Through", "description": "Crossfade multiple content states.", "registryDependencies": ["@remocn/frame-rate", "@remocn/timeline"] },
+    { "name": "shared-axis-y", "type": "registry:component", "title": "Shared Axis Y", "description": "Shared vertical axis guide for chart comparisons.", "registryDependencies": ["@remocn/frame-rate", "@remocn/timeline"] },
+    { "name": "glide", "type": "registry:lib", "title": "Glide", "description": "Transform helpers for smooth motion continuation." },
+    { "name": "frame-rate", "type": "registry:lib", "title": "Frame Rate", "description": "Scene frame and duration helpers." },
+    { "name": "timeline", "type": "registry:lib", "title": "Timeline", "description": "Typed timeline helpers." }
+  ]
+}
