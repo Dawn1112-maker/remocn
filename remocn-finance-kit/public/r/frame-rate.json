@@ -2,16 +2,15 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "frame-rate",
   "title": "Frame Rate",
-  "description": "Reads the frame and the video config on a 30 fps timeline at any composition frame rate, so a scene keeps its timing in seconds and gains new in-between frames at 60 fps.",
+  "description": "Scene frame and duration helpers for Remotion compositions.",
   "type": "registry:lib",
   "dependencies": ["remotion"],
-  "registryDependencies": [],
   "files": [
     {
       "path": "registry/remocn/frame-rate/index.ts",
       "type": "registry:lib",
       "target": "lib/remocn/frame-rate.ts",
-      "content": "import { useMemo } from \"react\";\nimport { useCurrentFrame, useVideoConfig } from \"remotion\";\n\nexport const SCENE_FPS = 30;\n\nexport function useSceneFrame(): number {\n  const { fps } = useVideoConfig();\n  return (useCurrentFrame() * SCENE_FPS) / fps;\n}\n\nexport function useSceneConfig(): ReturnType<typeof useVideoConfig> {\n  const config = useVideoConfig();\n  return useMemo(() => ({ ...config, fps: SCENE_FPS, durationInFrames: (config.durationInFrames * SCENE_FPS) / config.fps }), [config]);\n}\n\nexport function useCompositionFrames(): (sceneFrames: number) => number {\n  const { fps } = useVideoConfig();\n  return useMemo(() => (sceneFrames: number) => Math.round((sceneFrames * fps) / SCENE_FPS), [fps]);\n}\n\nexport function useSceneFrameCount(): (compositionFrames: number) => number {\n  const { fps } = useVideoConfig();\n  return useMemo(() => (compositionFrames: number) => (compositionFrames * SCENE_FPS) / fps, [fps]);\n}\n"
+      "content": "import { useCurrentFrame, useVideoConfig } from \"remotion\";\n\nexport function useSceneFrame() {\n  return useCurrentFrame();\n}\n\nexport function useSceneConfig() {\n  const { fps, durationInFrames, width, height } = useVideoConfig();\n  return { fps, durationInFrames, width, height };\n}\n"
     }
   ]
 }
