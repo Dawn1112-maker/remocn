@@ -1,1 +1,23 @@
-PLACEHOLDER
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marker-highlight",
+  "title": "Marker Highlight",
+  "description": "Colored marker block draws behind a phrase as the text color shifts.",
+  "type": "registry:component",
+  "dependencies": ["remotion"],
+  "registryDependencies": ["@remocn/frame-rate", "@remocn/timeline"],
+  "files": [
+    {
+      "path": "registry/remocn/marker-highlight/index.tsx",
+      "type": "registry:component",
+      "target": "components/remocn/marker-highlight/index.tsx",
+      "content": "\"use client\";\nimport { interpolate, interpolateColors, spring } from \"remotion\";\nimport { useSceneConfig, useSceneFrame } from \"@/lib/remocn/frame-rate\";\nimport { type Timing, useTimeline } from \"@/lib/remocn/timeline\";\nimport { type MarkerHighlightElementId, markerHighlightTimeline } from \"./timeline\";\nexport interface MarkerHighlightProps { before?:string; highlight:string; after?:string; markerColor?:string; baseColor?:string; highlightedTextColor?:string; fontSize?:number; fontWeight?:number; speed?:number; className?:string; timing?:Timing<MarkerHighlightElementId>; }\nexport function MarkerHighlight(props:MarkerHighlightProps){const{before=\"\",highlight,after=\"\",markerColor=\"#facc15\",baseColor=\"#171717\",highlightedTextColor=\"#171717\",fontSize=72,fontWeight=600,speed=1,className,timing}=props;const frame=useSceneFrame()*speed;const{fps,durationInFrames}=useSceneConfig();const tl=useTimeline(markerHighlightTimeline,props,durationInFrames*speed,timing);const markerScale=spring({frame:frame-tl.get(\"marker\").start,fps,config:{damping:14}});const textColor=interpolateColors(interpolate(markerScale,[.5,.8],[0,1],{extrapolateLeft:\"clamp\",extrapolateRight:\"clamp\"}),[0,1],[baseColor,highlightedTextColor]);return <div style={{position:\"absolute\",inset:0,display:\"flex\",alignItems:\"center\",justifyContent:\"center\",background:\"white\"}}><span className={className} style={{fontSize,fontWeight,color:baseColor,letterSpacing:\"-.03em\",fontFamily:\"var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif\"}}>{before}<span style={{position:\"relative\",display:\"inline-block\"}}><span aria-hidden style={{position:\"absolute\",inset:\"0 -0.1em\",background:markerColor,transformOrigin:\"left center\",scale:`${markerScale} 1`,zIndex:0}}/><span style={{position:\"relative\",zIndex:1,color:textColor}}>{highlight}</span></span>{after}</span></div>;}\n"
+    },
+    {
+      "path": "registry/remocn/marker-highlight/timeline.ts",
+      "type": "registry:component",
+      "target": "components/remocn/marker-highlight/timeline.ts",
+      "content": "import { defineTimeline, type TimelineElement } from \"@/lib/remocn/timeline\";\nexport type MarkerHighlightElementId=\"marker\"\";\nexport type MarkerHighlightTimingProps=object;\nconst MARKER_AT=15,MARKER=21;\nexport const markerHighlightTimeline=defineTimeline<MarkerHighlightElementId,MarkerHighlightTimingProps>(():TimelineElement<MarkerHighlightElementId>[]=>[{id:\"marker\",lane:\"Marker\",label:\"marker\",start:MARKER_AT,length:MARKER}]);\n"
+    }
+  ]
+}
