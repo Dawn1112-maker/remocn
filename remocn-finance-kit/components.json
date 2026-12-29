@@ -4,7 +4,7 @@
   "rsc": false,
   "tsx": true,
   "tailwind": {
-    "config": "tailwind.config.js",
+    "config": "tailwind.config.ts",
     "css": "src/index.css",
     "baseColor": "neutral",
     "cssVariables": true,
@@ -16,8 +16,8 @@
   },
   "registries": {
     "remocn-finance-kit": {
-      "url": "https://your-github-pages.example/remocn-finance-kit",
-      "description": "常用财报短视频 Remotion 动效组件"
+      "name": "Remocn Finance Kit",
+      "url": "https://your-github-pages.example/remocn-finance-kit"
     }
   }
 }
