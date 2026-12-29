@@ -1,1 +1,23 @@
-PLACEHOLDER
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "default",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "tailwind.config.js",
+    "css": "src/index.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils"
+  },
+  "registries": {
+    "remocn-finance-kit": {
+      "url": "https://your-github-pages.example/remocn-finance-kit",
+      "description": "常用财报短视频 Remotion 动效组件"
+    }
+  }
+}
